@@ -1,664 +1,392 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NEXUS — Cyber & PC Club</title>
-  <meta name="description" content="NEXUS is a community-driven cyber and PC club for hackers, builders, gamers, and digital creators.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS — Cyber Club</title>
+  <meta name="description" content="NEXUS Cyber Club — builders, hackers, gamers, hardware tinkerers. Join the lab." />
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
-      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
-      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
-      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
-      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
-      --text-3xl: clamp(2.5rem, 1rem + 4vw, 5rem);
-      --text-hero: clamp(3rem, 0.5rem + 7vw, 8rem);
-      --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;--space-20:5rem;--space-24:6rem;
-      --radius-sm:.375rem;--radius-md:.5rem;--radius-lg:.75rem;--radius-xl:1rem;--radius-full:9999px;
-      --transition-interactive:180ms cubic-bezier(0.16,1,0.3,1);
+      --text-xs:clamp(0.75rem,0.7rem + 0.25vw,0.875rem);
+      --text-sm:clamp(0.875rem,0.8rem + 0.35vw,1rem);
+      --text-base:clamp(1rem,0.95rem + 0.25vw,1.125rem);
+      --text-lg:clamp(1.125rem,1rem + 0.75vw,1.5rem);
+      --text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);
+      --text-2xl:clamp(2rem,1.2rem + 2.5vw,3.5rem);
+      --text-hero:clamp(3rem,0.5rem + 7vw,8rem);
+      --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;
+      --space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;
+      --space-12:3rem;--space-16:4rem;--space-20:5rem;--space-24:6rem;
+      --radius-sm:.375rem;--radius-md:.5rem;--radius-lg:.75rem;
+      --radius-xl:1rem;--radius-2xl:1.5rem;--radius-full:9999px;
+      --transition:180ms cubic-bezier(0.16,1,0.3,1);
       --content-default:960px;--content-wide:1200px;
-      --font-display:'Space Grotesk',sans-serif;--font-body:'Space Grotesk',sans-serif;--font-mono:'Space Mono',monospace;
+      --font-display:'Cabinet Grotesk','Helvetica Neue',sans-serif;
+      --font-body:'Satoshi','Inter',sans-serif;
+      --font-mono:'JetBrains Mono','Courier New',monospace;
     }
-    :root,[data-theme="dark"]{
-      --color-bg:#090b0e;--color-surface:#0d1117;--color-surface-2:#111820;--color-surface-offset:#161e28;--color-surface-offset-2:#1c2432;--color-divider:#1e2a38;--color-border:#243044;
-      --color-text:#e2e8f0;--color-text-muted:#7a8fa8;--color-text-faint:#3d5066;--color-text-inverse:#090b0e;
-      --color-primary:#00ff88;--color-primary-hover:#00e67a;--color-primary-active:#00cc6b;--color-primary-dim:oklch(from #00ff88 l c h / 0.12);
-      --color-amber:#ffb84d;--color-amber-dim:oklch(from #ffb84d l c h / 0.12);
-      --color-blue:#4da6ff;--color-blue-dim:oklch(from #4da6ff l c h / 0.1);
-      --color-error:#ff5555;
-      --shadow-sm:0 1px 2px oklch(0 0 0 / 0.4);--shadow-md:0 4px 16px oklch(0 0 0 / 0.5);--shadow-lg:0 12px 40px oklch(0 0 0 / 0.6);--shadow-glow-green:0 0 20px oklch(from #00ff88 l c h / 0.3);
+    :root,[data-theme="dark"] {
+      --bg:#090b0e;--surface:#0e1117;--surface2:#131921;
+      --surface-off:#18202c;--surface-dyn:#1d2535;
+      --divider:#1e2736;--border:#252f40;
+      --text:#dde3ee;--text-muted:#6b7a90;--text-faint:#323d4f;--text-inv:#090b0e;
+      --primary:#00ffa3;--primary-h:#00e890;--primary-a:#00cc7a;
+      --primary-hl:rgba(0,255,163,.09);--primary-glow:rgba(0,255,163,.18);
+      --accent:#7c3aed;--accent2:#06b6d4;--accent3:#f59e0b;
+      --shadow-sm:0 1px 3px rgba(0,0,0,.45);
+      --shadow-md:0 4px 16px rgba(0,0,0,.55);
+      --shadow-lg:0 16px 48px rgba(0,0,0,.65);
+      --glow:0 0 24px rgba(0,255,163,.22),0 0 80px rgba(0,255,163,.06);
     }
-    [data-theme="light"]{
-      --color-bg:#f0f4f8;--color-surface:#f8fafc;--color-surface-2:#ffffff;--color-surface-offset:#e8eef5;--color-surface-offset-2:#dde5ef;--color-divider:#c8d5e4;--color-border:#b8ccde;
-      --color-text:#0f1923;--color-text-muted:#4a6480;--color-text-faint:#8a9fb5;--color-text-inverse:#f8fafc;
-      --color-primary:#007040;--color-primary-hover:#005c33;--color-primary-active:#004826;--color-primary-dim:oklch(from #007040 l c h / 0.10);
-      --color-amber:#c47800;--color-amber-dim:oklch(from #c47800 l c h / 0.10);
-      --color-blue:#1a6fcc;--color-blue-dim:oklch(from #1a6fcc l c h / 0.10);
-      --color-error:#cc2222;
-      --shadow-sm:0 1px 2px oklch(0.2 0.02 220 / 0.08);--shadow-md:0 4px 16px oklch(0.2 0.02 220 / 0.12);--shadow-lg:0 12px 40px oklch(0.2 0.02 220 / 0.18);--shadow-glow-green:0 0 20px oklch(from #007040 l c h / 0.15);
+    [data-theme="light"] {
+      --bg:#f3f5f9;--surface:#ffffff;--surface2:#f9fafc;
+      --surface-off:#edf0f6;--surface-dyn:#e3e8f0;
+      --divider:#dde3ec;--border:#ccd4e0;
+      --text:#0d1523;--text-muted:#536070;--text-faint:#9faab8;--text-inv:#ffffff;
+      --primary:#007a4d;--primary-h:#006640;--primary-a:#004f30;
+      --primary-hl:rgba(0,122,77,.08);--primary-glow:rgba(0,122,77,.14);
+      --accent:#6d28d9;--accent2:#0891b2;--accent3:#d97706;
+      --shadow-sm:0 1px 3px rgba(0,0,0,.07);
+      --shadow-md:0 4px 16px rgba(0,0,0,.09);
+      --shadow-lg:0 16px 48px rgba(0,0,0,.13);
+      --glow:0 0 24px rgba(0,122,77,.16);
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth;scroll-padding-top:80px}
-    body{font-family:var(--font-body);font-size:var(--text-base);color:var(--color-text);background:var(--color-bg);min-height:100dvh;line-height:1.6;overflow-x:hidden}
-    img,svg{display:block;max-width:100%;height:auto}
-    a{text-decoration:none;color:inherit}
-    button{cursor:pointer;background:none;border:none;font:inherit;color:inherit}
-    h1,h2,h3,h4{line-height:1.1;text-wrap:balance}
-    p{text-wrap:pretty}
-    :focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:var(--radius-sm)}
-    body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(oklch(from var(--color-primary) l c h / 0.03) 1px,transparent 1px),linear-gradient(90deg,oklch(from var(--color-primary) l c h / 0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
-    body>*{position:relative;z-index:1}
-    /* ── NAV ── */
-    .nav{position:sticky;top:0;z-index:100;background:oklch(from var(--color-bg) l c h / 0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--color-divider);height:64px}
-    .nav-inner{max-width:var(--content-wide);margin:auto;padding:0 var(--space-6);height:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--space-8)}
-    .logo{display:flex;align-items:center;gap:var(--space-3);font-family:var(--font-mono);font-weight:700;font-size:var(--text-sm);letter-spacing:.08em;color:var(--color-primary);text-transform:uppercase}
-    .logo-text{color:var(--color-text)}
-    .logo-text span{color:var(--color-primary)}
+    html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth;scroll-padding-top:var(--space-16)}
+    body{min-height:100dvh;line-height:1.65;font-family:var(--font-body);font-size:var(--text-base);color:var(--text);background:var(--bg);overflow-x:hidden}
+    img,picture,svg,video{display:block;max-width:100%}
+    ul[role="list"],ol[role="list"]{list-style:none}
+    input,button,textarea,select{font:inherit;color:inherit}
+    h1,h2,h3,h4,h5,h6{text-wrap:balance;line-height:1.08}
+    p,li{text-wrap:pretty}
+    button{cursor:pointer;background:none;border:none}
+    a{color:inherit;text-decoration:none}
+    ::selection{background:var(--primary-hl);color:var(--text)}
+    :focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:var(--radius-sm)}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(0,255,163,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,163,.025) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;z-index:0}
+    [data-theme="light"] body::before{background-image:linear-gradient(rgba(0,100,60,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,100,60,.03) 1px,transparent 1px)}
+    .container{max-width:var(--content-wide);margin-inline:auto;padding-inline:clamp(var(--space-4),4vw,var(--space-16));position:relative;z-index:1}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:200;background:color-mix(in oklch,var(--bg) 82%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+    .nav-inner{max-width:var(--content-wide);margin-inline:auto;padding:var(--space-4) clamp(var(--space-4),4vw,var(--space-16));display:flex;align-items:center;justify-content:space-between;gap:var(--space-6)}
+    .nav-logo{display:flex;align-items:center;gap:var(--space-3);font-family:var(--font-display);font-weight:900;font-size:var(--text-lg);letter-spacing:-.04em}
+    .logo-dot{color:var(--primary)}
     .nav-links{display:flex;align-items:center;gap:var(--space-6);list-style:none}
-    .nav-links a{font-size:var(--text-sm);color:var(--color-text-muted);transition:color var(--transition-interactive);font-family:var(--font-mono)}
-    .nav-links a:hover{color:var(--color-primary)}
-    .nav-actions{display:flex;align-items:center;gap:var(--space-3)}
-    .theme-toggle,.hamburger{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-md);border:1px solid var(--color-border);color:var(--color-text-muted);transition:all var(--transition-interactive)}
-    .theme-toggle:hover,.hamburger:hover{color:var(--color-primary);border-color:var(--color-primary)}
-    .hamburger{display:none}
-    /* ── BUTTONS ── */
-    .btn{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-4);border-radius:var(--radius-md);font-size:var(--text-sm);font-weight:600;font-family:var(--font-mono);letter-spacing:.04em;transition:all var(--transition-interactive);border:1px solid transparent;white-space:nowrap}
-    .btn-primary{background:var(--color-primary);color:var(--color-text-inverse);border-color:var(--color-primary)}
-    .btn-primary:hover{background:var(--color-primary-hover);box-shadow:var(--shadow-glow-green);transform:translateY(-1px)}
-    .btn-ghost{color:var(--color-text-muted);border-color:var(--color-border)}
-    .btn-ghost:hover{color:var(--color-primary);border-color:var(--color-primary);background:var(--color-primary-dim)}
-    /* ── MOBILE NAV ── */
-    .mobile-nav{display:none;position:fixed;inset:64px 0 0 0;background:var(--color-surface);z-index:99;padding:var(--space-6);flex-direction:column;gap:var(--space-4);border-top:1px solid var(--color-divider)}
-    .mobile-nav.open{display:flex}
-    .mobile-nav a{font-family:var(--font-mono);font-size:var(--text-base);color:var(--color-text-muted);padding:var(--space-3) 0;border-bottom:1px solid var(--color-divider);transition:color var(--transition-interactive)}
-    .mobile-nav a:hover{color:var(--color-primary)}
-    /* ── LAYOUT ── */
-    section{padding:clamp(var(--space-12),8vw,var(--space-24)) var(--space-6)}
-    .section-inner{max-width:var(--content-wide);margin:auto}
-    .section-tag{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-primary);letter-spacing:.12em;text-transform:uppercase;margin-bottom:var(--space-3)}
-    .section-title{font-size:var(--text-2xl);font-weight:700;letter-spacing:-.02em;margin-bottom:var(--space-4)}
-    .section-subtitle{font-size:var(--text-base);color:var(--color-text-muted);max-width:55ch;line-height:1.7}
-    .section-header{margin-bottom:var(--space-12)}
-    /* ── HERO ── */
-    .hero{min-height:calc(100dvh - 64px);max-width:var(--content-wide);margin:auto;display:grid;gap:var(--space-12);align-items:center;padding:clamp(var(--space-12),6vw,var(--space-20)) var(--space-6)}
-    .hero-eyebrow{display:inline-flex;align-items:center;gap:var(--space-2);font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-primary);letter-spacing:.12em;text-transform:uppercase;margin-bottom:var(--space-6);padding:var(--space-2) var(--space-4);background:var(--color-primary-dim);border:1px solid oklch(from var(--color-primary) l c h / 0.25);border-radius:var(--radius-full);width:fit-content}
-    .hero-eyebrow-dot{width:6px;height:6px;border-radius:999px;background:var(--color-primary);animation:pulse 2s ease-in-out infinite;flex-shrink:0}
-    .hero-title{font-size:var(--text-hero);font-weight:700;line-height:.95;letter-spacing:-.03em;margin-bottom:var(--space-6)}
-    .hero-title .accent{color:var(--color-primary)}
-    .hero-title .dim{color:var(--color-text-muted)}
-    .hero-description{font-size:var(--text-lg);color:var(--color-text-muted);max-width:60ch;line-height:1.7;margin-bottom:var(--space-10)}
-    .hero-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-bottom:var(--space-16)}
-    .hero-actions .btn{padding:var(--space-3) var(--space-6);font-size:var(--text-base)}
-    .hero-stats{display:flex;flex-wrap:wrap;gap:var(--space-8);padding-top:var(--space-10);border-top:1px solid var(--color-divider)}
-    .stat-item{display:flex;flex-direction:column;gap:var(--space-1)}
-    .stat-value{font-family:var(--font-mono);font-size:var(--text-xl);font-weight:700;color:var(--color-primary);line-height:1}
-    .stat-label{font-size:var(--text-xs);color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.08em}
-    /* ── TERMINAL ── */
-    .hero-terminal{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);display:none}
-    .terminal-bar{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-4);background:var(--color-surface-offset);border-bottom:1px solid var(--color-divider)}
-    .terminal-dot{width:12px;height:12px;border-radius:999px;flex-shrink:0}
-    .terminal-title{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);margin-left:var(--space-2)}
-    .terminal-body{padding:var(--space-4) var(--space-5);font-family:var(--font-mono);font-size:.82rem;line-height:1.8;background:var(--color-bg)}
-    .t-prompt{color:var(--color-primary)}
-    .t-cmd{color:var(--color-text)}
-    .t-out{color:var(--color-text-muted)}
-    .t-hi{color:var(--color-amber)}
-    .t-blue{color:var(--color-blue)}
-    .t-cursor{display:inline-block;width:8px;height:1.1em;background:var(--color-primary);vertical-align:text-bottom;animation:blink 1.1s step-end infinite}
-    /* ── TICKER ── */
-    .ticker-wrap{overflow:hidden;background:var(--color-primary);padding:var(--space-2) 0}
-    .ticker-content{display:flex;gap:var(--space-12);white-space:nowrap;animation:ticker 22s linear infinite;width:max-content}
-    .ticker-item{font-family:var(--font-mono);font-size:var(--text-xs);font-weight:700;color:var(--color-text-inverse);text-transform:uppercase;letter-spacing:.1em;display:flex;align-items:center;gap:var(--space-3)}
-    .ticker-sep{width:4px;height:4px;border-radius:999px;background:oklch(from var(--color-text-inverse) l c h / .4)}
-    /* ── CARDS ── */
-    .about-card,.leaderboard,.member-cta-card,.cta-glow,.event-row,.hw-card,.activity-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl)}
-    .about-grid{display:grid;gap:var(--space-6)}
-    .about-card{padding:var(--space-8);display:flex;flex-direction:column;gap:var(--space-6)}
-    .about-card p{color:var(--color-text-muted);line-height:1.75}
-    .about-card h3{font-size:var(--text-xl);font-weight:700;letter-spacing:-.02em}
-    .values-list{list-style:none;display:flex;flex-direction:column;gap:var(--space-3)}
-    .value-item{display:flex;gap:var(--space-3);font-size:var(--text-sm);color:var(--color-text-muted)}
-    .value-item::before{content:'//';font-family:var(--font-mono);color:var(--color-primary);flex-shrink:0}
-    /* ── ACTIVITIES ── */
-    .activities-bg,.hardware-bg{background:var(--color-surface);border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider)}
-    .activities-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:var(--space-4)}
-    .activity-card{border-radius:var(--radius-lg);padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-4);transition:all var(--transition-interactive);position:relative;overflow:hidden}
-    .activity-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--card-accent,var(--color-primary)),transparent);opacity:0;transition:opacity var(--transition-interactive)}
-    .activity-card:hover{border-color:var(--card-accent,var(--color-primary));box-shadow:0 0 24px oklch(from var(--card-accent,var(--color-primary)) l c h / 0.12);transform:translateY(-2px)}
-    .activity-card:hover::before{opacity:1}
-    .activity-icon{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-md);background:var(--color-primary-dim);color:var(--color-primary)}
-    .activity-card p{font-size:var(--text-sm);color:var(--color-text-muted)}
-    .activity-tag{display:inline-flex;align-items:center;font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-primary);background:var(--color-primary-dim);padding:var(--space-1) var(--space-3);border-radius:999px;width:fit-content;margin-top:auto}
-    /* ── EVENTS ── */
-    .events-list{display:flex;flex-direction:column;gap:var(--space-4)}
-    .event-row{display:grid;grid-template-columns:80px 1fr auto;gap:var(--space-6);align-items:center;padding:var(--space-5) var(--space-6);border-radius:var(--radius-lg);transition:all var(--transition-interactive)}
-    .event-row:hover{background:var(--color-surface-2)}
-    .event-date{display:flex;flex-direction:column;align-items:center;text-align:center;font-family:var(--font-mono)}
-    .event-day{font-size:var(--text-xl);font-weight:700;color:var(--color-primary);line-height:1}
-    .event-month{font-size:var(--text-xs);color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.08em}
-    .event-info h3{font-size:var(--text-base);font-weight:600;margin-bottom:var(--space-1)}
-    .event-meta{display:flex;flex-wrap:wrap;gap:var(--space-3)}
-    .event-meta-item{display:flex;align-items:center;gap:var(--space-1);font-size:var(--text-xs);color:var(--color-text-muted)}
-    .event-badge{font-family:var(--font-mono);font-size:var(--text-xs);padding:var(--space-1) var(--space-3);border-radius:999px;font-weight:600;white-space:nowrap}
-    .badge-open{background:var(--color-primary-dim);color:var(--color-primary)}
-    .badge-soon{background:var(--color-amber-dim);color:var(--color-amber)}
-    .badge-full{background:oklch(from var(--color-error) l c h / 0.12);color:var(--color-error)}
-    /* ── HARDWARE ── */
-    .hardware-grid{display:grid;grid-template-columns:1fr;gap:var(--space-4)}
-    .hw-card{border-radius:var(--radius-lg);padding:var(--space-6);text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--space-3);transition:all var(--transition-interactive)}
-    .hw-card:hover{border-color:oklch(from var(--color-blue) l c h / 0.4);box-shadow:0 0 24px oklch(from var(--color-blue) l c h / 0.1)}
-    .hw-icon{width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-lg);background:var(--color-blue-dim);color:var(--color-blue)}
-    .hw-name{font-size:var(--text-sm);font-weight:600}
-    .hw-spec{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted)}
-    /* ── MEMBERS ── */
-    .members-grid{display:grid;grid-template-columns:1fr;gap:var(--space-6)}
-    .leaderboard{border-radius:var(--radius-xl);overflow:hidden}
-    .lb-header{padding:var(--space-5) var(--space-6);background:var(--color-surface-offset);border-bottom:1px solid var(--color-divider);display:flex;align-items:center;gap:var(--space-3);font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.08em}
-    .lb-row{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-6);border-bottom:1px solid var(--color-divider);transition:background var(--transition-interactive)}
-    .lb-row:last-child{border-bottom:none}
-    .lb-row:hover{background:var(--color-surface-2)}
-    .lb-rank{font-family:var(--font-mono);font-size:var(--text-sm);font-weight:700;color:var(--color-text-faint);text-align:center}
-    .top-1{color:var(--color-amber)}
-    .top-2{color:var(--color-text-muted)}
-    .top-3{color:var(--color-primary)}
-    .lb-user{display:flex;align-items:center;gap:var(--space-3)}
-    .lb-avatar{width:36px;height:36px;border-radius:999px;background:var(--color-surface-offset-2);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:var(--text-xs);font-weight:700;color:var(--color-primary);flex-shrink:0}
-    .lb-name{font-size:var(--text-sm);font-weight:600}
-    .lb-role{font-size:var(--text-xs);color:var(--color-text-muted)}
-    .lb-pts{font-family:var(--font-mono);font-size:var(--text-sm);font-weight:700;color:var(--color-primary)}
-    .member-cta-card{border-radius:var(--radius-xl);padding:var(--space-8);display:flex;flex-direction:column;gap:var(--space-6)}
-    .member-cta-card h3{font-size:var(--text-xl);font-weight:700;letter-spacing:-.02em}
-    .member-cta-card p{color:var(--color-text-muted);line-height:1.7}
-    .perks-list{list-style:none;display:flex;flex-direction:column;gap:var(--space-3)}
-    .perk-item{display:flex;align-items:center;gap:var(--space-3);font-size:var(--text-sm)}
-    .perk-check{width:20px;height:20px;background:var(--color-primary-dim);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;color:var(--color-primary);flex-shrink:0;font-size:12px}
-    /* ── CTA ── */
-    .cta-section{text-align:center}
-    .cta-inner{max-width:var(--content-default);margin:auto}
-    .cta-glow{border-radius:var(--radius-xl);padding:clamp(var(--space-10),5vw,var(--space-16));position:relative;overflow:hidden}
-    .cta-glow::before{content:'';position:absolute;inset:-1px;background:linear-gradient(135deg,oklch(from var(--color-primary) l c h / .3),transparent 40%,oklch(from var(--color-blue) l c h / .15) 100%);border-radius:var(--radius-xl);z-index:0}
-    .cta-glow>*{position:relative;z-index:1}
-    .cta-title{font-size:var(--text-2xl);font-weight:700;letter-spacing:-.02em;margin-bottom:var(--space-4)}
-    .cta-sub{font-size:var(--text-base);color:var(--color-text-muted);max-width:50ch;margin:0 auto var(--space-8);line-height:1.7}
-    .cta-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-3)}
-    .cta-actions .btn{padding:var(--space-3) var(--space-8);font-size:var(--text-base)}
-    /* ── FOOTER ── */
-    footer{border-top:1px solid var(--color-divider);padding:var(--space-12) var(--space-6)}
-    .footer-inner{max-width:var(--content-wide);margin:auto;display:grid;grid-template-columns:1fr;gap:var(--space-10)}
-    .footer-brand{display:flex;flex-direction:column;gap:var(--space-4)}
-    .footer-brand p{font-size:var(--text-sm);color:var(--color-text-muted);max-width:32ch;line-height:1.65}
-    .footer-col h4{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-faint);text-transform:uppercase;letter-spacing:.1em;margin-bottom:var(--space-4)}
-    .footer-links{list-style:none;display:flex;flex-direction:column;gap:var(--space-3)}
-    .footer-links a{font-size:var(--text-sm);color:var(--color-text-muted);transition:color var(--transition-interactive)}
-    .footer-links a:hover{color:var(--color-primary)}
-    .footer-bottom{max-width:var(--content-wide);margin:auto;padding-top:var(--space-8);border-top:1px solid var(--color-divider);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-4);font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-faint)}
-    /* ── ANIMATIONS ── */
-    .fade-in{opacity:1}
-    @supports (animation-timeline:scroll()){.fade-in{opacity:0;animation:reveal-fade linear both;animation-timeline:view();animation-range:entry 0% entry 60%} @keyframes reveal-fade{to{opacity:1}}}
-    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+    .nav-links a{font-size:var(--text-sm);font-weight:500;color:var(--text-muted);transition:color var(--transition)}
+    .nav-links a:hover{color:var(--text)}
+    .nav-r{display:flex;align-items:center;gap:var(--space-3)}
+    .btn-icon{width:38px;height:38px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;color:var(--text-muted);border:1px solid var(--border);background:var(--surface);transition:color var(--transition),background var(--transition)}
+    .btn-icon:hover{color:var(--primary);background:var(--primary-hl)}
+    .btn-cta{padding:var(--space-2) var(--space-6);border-radius:var(--radius-full);font-family:var(--font-display);font-size:var(--text-sm);font-weight:800;background:var(--primary);color:var(--text-inv);transition:background var(--transition),box-shadow var(--transition),transform var(--transition)}
+    .btn-cta:hover{background:var(--primary-h);box-shadow:var(--glow);transform:translateY(-1px)}
+    .ham{display:none;width:38px;height:38px;align-items:center;justify-content:center;border-radius:var(--radius-md);border:1px solid var(--border);background:var(--surface);color:var(--text)}
+    @media(max-width:768px){.nav-links,.btn-cta{display:none}.ham{display:flex}}
+    .mob-menu{display:none;position:fixed;top:65px;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);padding:var(--space-6) clamp(var(--space-4),4vw,var(--space-16));z-index:199;flex-direction:column;gap:var(--space-1)}
+    .mob-menu.open{display:flex}
+    .mob-menu a{font-size:var(--text-base);font-weight:500;color:var(--text-muted);padding:var(--space-3) 0;border-bottom:1px solid var(--divider);transition:color var(--transition)}
+    .mob-menu a:last-of-type{border-bottom:none;color:var(--primary);font-weight:700}
+    .mob-menu a:hover{color:var(--primary)}
+    .hero{padding-top:clamp(7rem,14vw,12rem);padding-bottom:clamp(var(--space-16),8vw,var(--space-24));position:relative;overflow:hidden}
+    .hero-orb{position:absolute;top:-30%;left:50%;transform:translateX(-50%);width:900px;height:700px;background:radial-gradient(ellipse,rgba(0,255,163,.1) 0%,transparent 60%);pointer-events:none;z-index:0}
+    [data-theme="light"] .hero-orb{background:radial-gradient(ellipse,rgba(0,122,77,.08) 0%,transparent 60%)}
+    .hero-badge{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-1) var(--space-4);border-radius:var(--radius-full);border:1px solid color-mix(in oklch,var(--primary) 30%,transparent);background:var(--primary-hl);font-family:var(--font-mono);font-size:var(--text-xs);color:var(--primary);margin-bottom:var(--space-8);letter-spacing:.06em;text-transform:uppercase;animation:fadeDown .6s ease both}
+    .blink-dot{width:7px;height:7px;border-radius:var(--radius-full);background:var(--primary);animation:pulse 1.8s infinite}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+    .hero-h1{font-family:var(--font-display);font-size:var(--text-hero);font-weight:900;letter-spacing:-.05em;line-height:.92;color:var(--text);animation:fadeUp .7s .1s ease both}
+    .hero-h1 .c-green{color:var(--primary)}
+    .hero-h1 .c-dim{color:var(--text-muted)}
+    .hero-sub{margin-top:var(--space-8);max-width:54ch;font-size:var(--text-lg);color:var(--text-muted);line-height:1.65;animation:fadeUp .7s .2s ease both}
+    .hero-btns{margin-top:var(--space-10);display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap;animation:fadeUp .7s .3s ease both}
+    .btn-primary{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-4) var(--space-8);border-radius:var(--radius-full);font-family:var(--font-display);font-size:var(--text-base);font-weight:800;background:var(--primary);color:var(--text-inv);transition:background var(--transition),box-shadow var(--transition),transform var(--transition)}
+    .btn-primary:hover{background:var(--primary-h);box-shadow:var(--glow);transform:translateY(-2px)}
+    .btn-primary:active{transform:translateY(0)}
+    .btn-outline{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-4) var(--space-8);border-radius:var(--radius-full);font-family:var(--font-display);font-size:var(--text-base);font-weight:700;border:1px solid var(--border);color:var(--text);background:var(--surface);transition:border-color var(--transition),background var(--transition),transform var(--transition)}
+    .btn-outline:hover{border-color:var(--primary);background:var(--primary-hl);transform:translateY(-2px)}
+    .terminal{margin-top:var(--space-16);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-2xl);overflow:hidden;box-shadow:var(--shadow-lg);animation:fadeUp .8s .4s ease both}
+    .t-bar{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-5);background:var(--surface-off);border-bottom:1px solid var(--border)}
+    .d{width:12px;height:12px;border-radius:50%}
+    .d-r{background:#ff5f57}.d-y{background:#febc2e}.d-g{background:#28c840}
+    .t-title{flex:1;text-align:center;font-family:var(--font-mono);font-size:var(--text-xs);color:var(--text-faint)}
+    .t-body{padding:var(--space-6) var(--space-7);font-family:var(--font-mono);font-size:var(--text-sm);line-height:1.9}
+    .t-p{color:var(--primary)}.t-c{color:var(--text)}.t-o{color:var(--text-muted)}.t-hl{color:var(--accent2)}
+    .cursor{display:inline-block;width:9px;height:1em;background:var(--primary);vertical-align:text-bottom;animation:blink 1s step-end infinite}
     @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-    @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-    /* ── RESPONSIVE ── */
-    @media (min-width:1024px){.hero{grid-template-columns:1.2fr .9fr}.hero-terminal{display:block}.hardware-grid{grid-template-columns:repeat(4,1fr)}}
-    @media (min-width:768px){.about-grid{grid-template-columns:2fr 3fr;gap:var(--space-12)}.members-grid{grid-template-columns:1fr 1.5fr;gap:var(--space-8)}.footer-inner{grid-template-columns:2fr 1fr 1fr 1fr}.hardware-grid{grid-template-columns:1fr 1fr}}
-    @media (max-width:767px){.nav-links{display:none}.hamburger{display:flex}.event-row{grid-template-columns:60px 1fr}.event-row .event-badge{display:none}}
-    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+    .stats{padding:var(--space-12) 0;border-top:1px solid var(--divider);border-bottom:1px solid var(--divider)}
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--space-8);text-align:center}
+    .stat-n{font-family:var(--font-display);font-size:var(--text-2xl);font-weight:900;color:var(--primary);letter-spacing:-.04em;line-height:1}
+    .stat-l{margin-top:var(--space-1);font-size:var(--text-sm);color:var(--text-muted);font-weight:500}
+    section{padding-block:clamp(var(--space-16),8vw,var(--space-24))}
+    .s-tag{display:inline-block;font-family:var(--font-mono);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.12em;color:var(--primary);margin-bottom:var(--space-4)}
+    .s-title{font-family:var(--font-display);font-size:var(--text-2xl);font-weight:900;letter-spacing:-.04em;color:var(--text);line-height:1.02}
+    .s-desc{margin-top:var(--space-4);max-width:56ch;color:var(--text-muted);font-size:var(--text-base);line-height:1.75}
+    .s-head{margin-bottom:var(--space-12)}
+    #activities{background:var(--surface)}
+    .act-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:var(--space-5)}
+    .act-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-xl);padding:var(--space-7);transition:border-color var(--transition),transform var(--transition),box-shadow var(--transition);position:relative;overflow:hidden}
+    .act-card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--primary-hl) 0%,transparent 60%);opacity:0;transition:opacity var(--transition)}
+    .act-card:hover{border-color:var(--primary);transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+    .act-card:hover::before{opacity:1}
+    .act-ico{width:46px;height:46px;border-radius:var(--radius-lg);background:var(--primary-hl);border:1px solid color-mix(in oklch,var(--primary) 25%,transparent);display:flex;align-items:center;justify-content:center;margin-bottom:var(--space-5);font-size:20px;position:relative}
+    .act-card h3{font-family:var(--font-display);font-size:var(--text-lg);font-weight:800;color:var(--text);margin-bottom:var(--space-2)}
+    .act-card p{font-size:var(--text-sm);color:var(--text-muted);line-height:1.75}
+    .act-tag{margin-top:var(--space-5);display:inline-block;padding:2px var(--space-3);border-radius:var(--radius-full);font-size:var(--text-xs);font-family:var(--font-mono);font-weight:600;background:var(--primary-hl);color:var(--primary)}
+    .evts{display:flex;flex-direction:column;gap:var(--space-4)}
+    .evt{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:var(--space-6);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:var(--space-6);transition:border-color var(--transition),box-shadow var(--transition)}
+    .evt:hover{border-color:var(--primary);box-shadow:var(--shadow-md)}
+    .evt-date{text-align:center;background:var(--primary-hl);border-radius:var(--radius-lg);padding:var(--space-3) var(--space-2);border:1px solid color-mix(in oklch,var(--primary) 20%,transparent)}
+    .evt-day{font-family:var(--font-display);font-size:var(--text-xl);font-weight:900;color:var(--primary);line-height:1}
+    .evt-mon{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--primary);text-transform:uppercase;letter-spacing:.1em}
+    .evt-info h3{font-family:var(--font-display);font-size:var(--text-base);font-weight:700;color:var(--text);margin-bottom:var(--space-1)}
+    .evt-info p{font-size:var(--text-sm);color:var(--text-muted)}
+    .chip{display:inline-block;padding:2px var(--space-3);border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:700;font-family:var(--font-mono);white-space:nowrap}
+    .chip-g{background:var(--primary-hl);color:var(--primary)}
+    .chip-p{background:rgba(124,58,237,.12);color:var(--accent)}
+    .chip-b{background:rgba(6,182,212,.12);color:var(--accent2)}
+    @media(max-width:560px){.evt{grid-template-columns:64px 1fr}.chip{display:none}}
+    #lab{background:var(--surface)}
+    .lab-wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-16);align-items:center}
+    @media(max-width:768px){.lab-wrap{grid-template-columns:1fr}}
+    .specs{display:flex;flex-direction:column;gap:var(--space-3)}
+    .spec{display:flex;align-items:center;justify-content:space-between;padding:var(--space-4) var(--space-5);background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);gap:var(--space-4)}
+    .spec-k{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em}
+    .spec-v{font-family:var(--font-mono);font-size:var(--text-sm);font-weight:600;color:var(--primary)}
+    .monitor-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-lg)}
+    .mon-hdr{display:flex;align-items:center;justify-content:space-between;padding:var(--space-4) var(--space-5);background:var(--surface-off);border-bottom:1px solid var(--border)}
+    .mon-ttl{display:flex;align-items:center;gap:var(--space-2);font-family:var(--font-mono);font-size:var(--text-xs);color:var(--text-muted)}
+    .live-dot{width:8px;height:8px;border-radius:50%;background:var(--primary);animation:pulse 1.8s infinite}
+    .mon-body{padding:var(--space-6)}
+    .gauges{display:flex;flex-direction:column;gap:var(--space-5)}
+    .gauge-lbl{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:var(--text-xs);color:var(--text-muted);margin-bottom:var(--space-2)}
+    .gauge-lbl span:last-child{color:var(--primary)}
+    .gauge-track{height:5px;background:var(--surface-off);border-radius:var(--radius-full);overflow:hidden}
+    .gauge-fill{height:100%;border-radius:var(--radius-full);background:linear-gradient(90deg,var(--primary),var(--accent2));transition:width 1.4s cubic-bezier(.16,1,.3,1)}
+    .lb{width:100%;border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden}
+    .lb-hdr,.lb-row{display:grid;grid-template-columns:52px 1fr 110px 90px;align-items:center;padding:var(--space-4) var(--space-6);gap:var(--space-4)}
+    @media(max-width:520px){.lb-hdr,.lb-row{grid-template-columns:40px 1fr 80px}.lb-pts,.lb-pts-h{display:none}}
+    .lb-hdr{background:var(--surface-off);font-family:var(--font-mono);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.1em;color:var(--text-faint)}
+    .lb-row{background:var(--surface);border-top:1px solid var(--divider);transition:background var(--transition)}
+    .lb-row:hover{background:var(--surface-off)}
+    .lb-rank{font-family:var(--font-mono);font-size:var(--text-sm);font-weight:700;color:var(--text-faint);text-align:center}
+    .r1{color:#f5c518}.r2{color:#c0c0c0}.r3{color:#cd7f32}
+    .lb-mem{display:flex;align-items:center;gap:var(--space-3)}
+    .ava{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:var(--text-xs);font-weight:800;flex-shrink:0}
+    .lb-name{font-weight:600;font-size:var(--text-sm)}
+    .lb-handle{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--text-muted)}
+    .lb-score{font-family:var(--font-mono);font-size:var(--text-sm);font-weight:600;color:var(--primary)}
+    .lb-pts{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--text-muted)}
+    #join{background:var(--surface);position:relative;overflow:hidden}
+    #join::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,rgba(0,255,163,.07) 0%,transparent 55%);pointer-events:none}
+    [data-theme="light"] #join::before{background:radial-gradient(ellipse at 50% 120%,rgba(0,122,77,.06) 0%,transparent 55%)}
+    .join-wrap{text-align:center;max-width:var(--content-default);margin-inline:auto;position:relative;z-index:1}
+    .join-wrap .s-title{font-size:var(--text-hero)}
+    .join-wrap .s-desc{margin-inline:auto;font-size:var(--text-lg)}
+    .join-form{margin-top:var(--space-10);display:flex;gap:var(--space-3);max-width:480px;margin-inline:auto;flex-wrap:wrap}
+    .join-input{flex:1;min-width:200px;padding:var(--space-4) var(--space-5);border-radius:var(--radius-full);border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:var(--text-sm);transition:border-color var(--transition),box-shadow var(--transition)}
+    .join-input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-hl)}
+    .join-input::placeholder{color:var(--text-faint)}
+    .join-note{margin-top:var(--space-4);font-size:var(--text-xs);color:var(--text-faint);font-family:var(--font-mono)}
+    footer{border-top:1px solid var(--divider);padding:var(--space-12) 0}
+    .foot-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-6)}
+    .foot-copy{font-size:var(--text-xs);color:var(--text-faint);font-family:var(--font-mono)}
+    .foot-links{display:flex;gap:var(--space-5)}
+    .foot-links a{font-size:var(--text-xs);color:var(--text-muted);font-family:var(--font-mono);transition:color var(--transition)}
+    .foot-links a:hover{color:var(--primary)}
+    .r{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+    .r.v{opacity:1;transform:none}
+    @keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
   </style>
 </head>
 <body>
-  <a href="#main-content" style="position:absolute;left:-9999px;top:var(--space-2);padding:var(--space-2) var(--space-4);background:var(--color-primary);color:var(--color-text-inverse);border-radius:var(--radius-md);font-family:var(--font-mono);font-size:var(--text-xs);z-index:9999" onfocus="this.style.left='var(--space-4)'">Skip to content</a>
-
-  <nav class="nav" aria-label="Main navigation">
-    <div class="nav-inner">
-      <a href="#" class="logo" aria-label="NEXUS Cyber Club home">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <rect width="28" height="28" rx="6" fill="currentColor" opacity="0.15"/>
-          <path d="M7 14L11 10L15 14L19 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M7 18L11 14L15 18L19 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
-          <circle cx="21" cy="10" r="2" fill="currentColor"/>
-        </svg>
-        <span class="logo-text"><span>NX</span>S</span>
-      </a>
-      <ul class="nav-links" role="list">
-        <li><a href="#about">About</a></li>
-        <li><a href="#activities">Activities</a></li>
-        <li><a href="#events">Events</a></li>
-        <li><a href="#hardware">Hardware</a></li>
-        <li><a href="#members">Members</a></li>
-      </ul>
-      <div class="nav-actions">
-        <button class="theme-toggle" data-theme-toggle aria-label="Switch theme">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
-        <a href="#join-now" class="btn btn-primary">Join Club</a>
-        <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" id="hamburger-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
-        </button>
-      </div>
+<a href="#main" style="position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:300;background:var(--primary);color:var(--text-inv);padding:var(--space-2) var(--space-4);border-radius:var(--radius-md)" onfocus="this.style.left='16px'">Skip to content</a>
+<nav class="nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" aria-label="NEXUS Home">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" stroke="currentColor" stroke-width="1.5" opacity="0.15"/><path d="M7 16 L13 7 L19 16 L13 25 Z" fill="var(--primary)"/><path d="M13 16 L19 7 L25 16 L19 25 Z" fill="var(--primary)" opacity="0.4"/><rect x="13" y="14" width="6" height="4" fill="var(--bg)"/></svg>
+      NEX<span class="logo-dot">US</span>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#lab">Lab</a></li>
+      <li><a href="#leaderboard">Leaderboard</a></li>
+    </ul>
+    <div class="nav-r">
+      <button class="btn-icon" data-theme-toggle aria-label="Toggle theme"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></button>
+      <a href="#join" class="btn-cta">Join Club</a>
+      <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
     </div>
-  </nav>
-
-  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
-    <a href="#about">About</a>
-    <a href="#activities">Activities</a>
-    <a href="#events">Events</a>
-    <a href="#hardware">Hardware</a>
-    <a href="#members">Members</a>
-    <a href="#join-now" class="btn btn-primary" style="margin-top:var(--space-2);justify-content:center">Join Club</a>
   </div>
-
-  <main id="main-content">
-
-    <!-- HERO -->
-    <section class="hero" aria-label="Hero">
-      <div>
-        <div class="hero-eyebrow"><div class="hero-eyebrow-dot" aria-hidden="true"></div>Est. 2019 &nbsp;·&nbsp; Weekly Meetups</div>
-        <h1 class="hero-title">Build.<br><span class="accent">Hack.</span><br><span class="dim">Connect.</span></h1>
-        <p class="hero-description">NEXUS is a cyber and PC club for students and makers who live at the intersection of hardware, software, and curiosity. We build rigs, break CTF challenges, write code, and learn together.</p>
-        <div class="hero-actions">
-          <a href="#join-now" class="btn btn-primary">Join the Club</a>
-          <a href="#activities" class="btn btn-ghost">Explore Activities</a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-item"><div class="stat-value" data-target="180">0</div><div class="stat-label">Members</div></div>
-          <div class="stat-item"><div class="stat-value" data-target="47">0</div><div class="stat-label">Projects Built</div></div>
-          <div class="stat-item"><div class="stat-value" data-target="326">0</div><div class="stat-label">CTF Flags</div></div>
-          <div class="stat-item"><div class="stat-value" data-target="7">0</div><div class="stat-label">Years Running</div></div>
-        </div>
+</nav>
+<div class="mob-menu" id="mob" aria-label="Mobile navigation">
+  <a href="#activities" onclick="closeMob()">Activities</a>
+  <a href="#events" onclick="closeMob()">Events</a>
+  <a href="#lab" onclick="closeMob()">Lab</a>
+  <a href="#leaderboard" onclick="closeMob()">Leaderboard</a>
+  <a href="#join" onclick="closeMob()">Join Club →</a>
+</div>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h1">
+    <div class="container">
+      <div class="hero-orb" aria-hidden="true"></div>
+      <div class="hero-badge"><span class="blink-dot" aria-hidden="true"></span>Now Recruiting · Season 2026</div>
+      <h1 class="hero-h1" id="hero-h1">Build.<br><span class="c-green">Hack.</span><br><span class="c-dim">Dominate.</span></h1>
+      <p class="hero-sub">NEXUS is the university cyber &amp; PC club for engineers, security researchers, competitive gamers, and hardware obsessives. Every week. All welcome.</p>
+      <div class="hero-btns">
+        <a href="#join" class="btn-primary">Get Access <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="#activities" class="btn-outline">Explore Activities</a>
       </div>
-      <div class="hero-terminal" role="img" aria-label="Terminal showing club activity">
-        <div class="terminal-bar">
-          <div class="terminal-dot" style="background:#ff5f57"></div>
-          <div class="terminal-dot" style="background:#ffbd2e"></div>
-          <div class="terminal-dot" style="background:#28ca41"></div>
-          <span class="terminal-title">nexus-shell &mdash; bash</span>
+      <div class="terminal" role="complementary" aria-label="Club terminal">
+        <div class="t-bar"><span class="d d-r" aria-hidden="true"></span><span class="d d-y" aria-hidden="true"></span><span class="d d-g" aria-hidden="true"></span><span class="t-title">nexus@club:~</span></div>
+        <div class="t-body">
+          <div><span class="t-p">nexus@club:~$</span> <span class="t-c">./welcome.sh</span></div>
+          <div class="t-o">Initializing NEXUS Cyber Club environment...</div>
+          <div class="t-o">✓ Members online: <span class="t-hl">247</span></div>
+          <div class="t-o">✓ Active projects: <span class="t-hl">34</span></div>
+          <div class="t-o">✓ CTF flags captured this month: <span class="t-hl">1,209</span></div>
+          <div class="t-o">✓ Hardware builds in progress: <span class="t-hl">12</span></div>
+          <div><span class="t-p">nexus@club:~$</span> <span class="t-c">echo "Welcome, recruit."</span></div>
+          <div class="t-o">Welcome, recruit. <span class="cursor" aria-hidden="true"></span></div>
         </div>
-        <div class="terminal-body">
-          <div><span class="t-prompt">nexus@club:~$</span> <span class="t-cmd">whoami</span></div>
-          <div><span class="t-out">NEXUS Cyber &amp; PC Club &mdash; est. 2019</span></div>
-          <div>&nbsp;</div>
-          <div><span class="t-prompt">nexus@club:~$</span> <span class="t-cmd">ls members/</span></div>
-          <div><span class="t-blue">hackers/</span>&nbsp; <span class="t-blue">builders/</span>&nbsp; <span class="t-blue">gamers/</span></div>
-          <div>&nbsp;</div>
-          <div><span class="t-prompt">nexus@club:~$</span> <span class="t-cmd">cat upcoming-event.txt</span></div>
-          <div><span class="t-hi">CTF Night &mdash; Fri Jul 11 @ 19:00</span></div>
-          <div><span class="t-out">Location: Room 204, Tech Building</span></div>
-          <div><span class="t-out">Teams of 2-4 &nbsp;·&nbsp; All skill levels welcome</span></div>
-          <div>&nbsp;</div>
-          <div><span class="t-prompt">nexus@club:~$</span> <span class="t-cmd">./join-club.sh</span></div>
-          <div><span class="t-out">Initializing membership...</span></div>
-          <div><span class="t-prompt">nexus@club:~$</span> <span class="t-cursor" aria-hidden="true"></span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TICKER -->
-    <div class="ticker-wrap" aria-hidden="true">
-      <div class="ticker-content">
-        <span class="ticker-item">CTF Competition<span class="ticker-sep"></span></span>
-        <span class="ticker-item">PC Building Workshop<span class="ticker-sep"></span></span>
-        <span class="ticker-item">Network Security<span class="ticker-sep"></span></span>
-        <span class="ticker-item">Game Dev Jam<span class="ticker-sep"></span></span>
-        <span class="ticker-item">Linux Install Fest<span class="ticker-sep"></span></span>
-        <span class="ticker-item">Hardware Teardown<span class="ticker-sep"></span></span>
-        <span class="ticker-item">Code Review Sessions<span class="ticker-sep"></span></span>
-        <span class="ticker-item">CTF Competition<span class="ticker-sep"></span></span>
-        <span class="ticker-item">PC Building Workshop<span class="ticker-sep"></span></span>
-        <span class="ticker-item">Network Security<span class="ticker-sep"></span></span>
-        <span class="ticker-item">Game Dev Jam<span class="ticker-sep"></span></span>
-        <span class="ticker-item">Linux Install Fest<span class="ticker-sep"></span></span>
-        <span class="ticker-item">Hardware Teardown<span class="ticker-sep"></span></span>
-        <span class="ticker-item">Code Review Sessions<span class="ticker-sep"></span></span>
       </div>
     </div>
-
-    <!-- ABOUT -->
-    <section id="about">
-      <div class="section-inner">
-        <div class="section-header fade-in">
-          <p class="section-tag">// About NEXUS</p>
-          <h2 class="section-title">We don't just use computers.<br>We understand them.</h2>
-          <p class="section-subtitle">A community where curiosity is the only prerequisite. Whether you're overclocking your first CPU or competing in international CTFs, NEXUS is your home.</p>
-        </div>
-        <div class="about-grid">
-          <div class="about-card fade-in">
-            <h3>Our Mission</h3>
-            <p>To build a generation of technically literate, curious, and collaborative builders &mdash; people who can look at any system and ask how it works and how to make it better.</p>
-            <ul class="values-list" role="list">
-              <li class="value-item">Open knowledge sharing &mdash; no gatekeeping</li>
-              <li class="value-item">Hands-on learning over passive watching</li>
-              <li class="value-item">Every skill level is welcome and respected</li>
-              <li class="value-item">Real projects, real deadlines, real skills</li>
-            </ul>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:var(--space-4)">
-            <div class="about-card fade-in">
-              <h3>Who We Are</h3>
-              <p>A diverse crew of students, hobbyists, and enthusiasts united by a shared passion for technology. Our members include CTF players, hardware hackers, game developers, network engineers, and people who just love building cool things with computers.</p>
-              <p>We meet every Friday evening in Room 204 of the Tech Building. All sessions are free, snacks included, and skill level is completely irrelevant.</p>
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)">
-              <div class="about-card fade-in" style="padding:var(--space-5);gap:var(--space-2)">
-                <span style="font-family:var(--font-mono);font-size:var(--text-xl);font-weight:700;color:var(--color-amber)">Fri</span>
-                <span style="font-size:var(--text-sm);font-weight:600">Weekly Meetup</span>
-                <span style="font-size:var(--text-xs);color:var(--color-text-muted)">19:00 &ndash; 22:00<br>Room 204</span>
-              </div>
-              <div class="about-card fade-in" style="padding:var(--space-5);gap:var(--space-2)">
-                <span style="font-family:var(--font-mono);font-size:var(--text-xl);font-weight:700;color:var(--color-blue)">Free</span>
-                <span style="font-size:var(--text-sm);font-weight:600">Membership</span>
-                <span style="font-size:var(--text-xs);color:var(--color-text-muted)">No fees, ever.<br>Just show up.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACTIVITIES -->
-    <section id="activities" class="activities-bg">
-      <div class="section-inner">
-        <div class="section-header fade-in">
-          <p class="section-tag">// What We Do</p>
-          <h2 class="section-title">Six tracks, one club.</h2>
-          <p class="section-subtitle">Pick your path, or run them all. Our activities span the full spectrum of computing culture.</p>
-        </div>
-        <div class="activities-grid">
-          <div class="activity-card fade-in" style="--card-accent:var(--color-primary)">
-            <div class="activity-icon"><i data-lucide="shield"></i></div>
-            <h3>CTF &amp; Security</h3>
-            <p>Capture The Flag competitions, pentesting workshops, and hands-on vulnerability research. We train for real competitions and host our own internal CTF nights.</p>
-            <span class="activity-tag">Weekly</span>
-          </div>
-          <div class="activity-card fade-in" style="--card-accent:var(--color-blue)">
-            <div class="activity-icon" style="background:var(--color-blue-dim);color:var(--color-blue)"><i data-lucide="monitor"></i></div>
-            <h3>PC Building</h3>
-            <p>From budget builds to extreme overclocking &mdash; we build, benchmark, and mod PCs together. Our workshop has every tool you need and members who've built hundreds of systems.</p>
-            <span class="activity-tag" style="color:var(--color-blue);background:var(--color-blue-dim)">Bi-weekly</span>
-          </div>
-          <div class="activity-card fade-in" style="--card-accent:var(--color-amber)">
-            <div class="activity-icon" style="background:var(--color-amber-dim);color:var(--color-amber)"><i data-lucide="code-2"></i></div>
-            <h3>Coding Sessions</h3>
-            <p>Open coding sessions with project hacking, pair programming, algo challenges, and code reviews. Every language welcome &mdash; we especially love Rust, Go, and Python.</p>
-            <span class="activity-tag" style="color:var(--color-amber);background:var(--color-amber-dim)">Weekly</span>
-          </div>
-          <div class="activity-card fade-in" style="--card-accent:#c084fc">
-            <div class="activity-icon" style="background:oklch(from #c084fc l c h / 0.12);color:#c084fc"><i data-lucide="server"></i></div>
-            <h3>Networking &amp; Linux</h3>
-            <p>Home lab setups, packet analysis, Linux customization, and self-hosted services. We run a shared club server where members experiment with real infrastructure.</p>
-            <span class="activity-tag" style="color:#c084fc;background:oklch(from #c084fc l c h / 0.12)">Monthly</span>
-          </div>
-          <div class="activity-card fade-in" style="--card-accent:#fb7185">
-            <div class="activity-icon" style="background:oklch(from #fb7185 l c h / 0.12);color:#fb7185"><i data-lucide="gamepad-2"></i></div>
-            <h3>Game Dev Jams</h3>
-            <p>Monthly 48-hour game jams using Godot, Unity, or whatever engine you love. We review submissions, celebrate creativity, and ship playable prototypes together.</p>
-            <span class="activity-tag" style="color:#fb7185;background:oklch(from #fb7185 l c h / 0.12)">Monthly</span>
-          </div>
-          <div class="activity-card fade-in" style="--card-accent:var(--color-primary)">
-            <div class="activity-icon"><i data-lucide="cpu"></i></div>
-            <h3>Hardware Lab</h3>
-            <p>Soldering, Raspberry Pi projects, Arduino experiments, and general hardware tinkering. The lab is open to active members for late-night builds and quick repairs.</p>
-            <span class="activity-tag">Open Lab</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EVENTS -->
-    <section id="events">
-      <div class="section-inner">
-        <div class="section-header fade-in">
-          <p class="section-tag">// Upcoming Events</p>
-          <h2 class="section-title">What's on.</h2>
-          <p class="section-subtitle">From competitive CTF nights to chill hardware builds, there's always something happening at NEXUS.</p>
-        </div>
-        <div class="events-list">
-          <div class="event-row fade-in">
-            <div class="event-date"><span class="event-day">11</span><span class="event-month">Jul</span></div>
-            <div class="event-info">
-              <h3>CTF Night &mdash; Summer Series #3</h3>
-              <div class="event-meta">
-                <span class="event-meta-item"><i data-lucide="clock" style="width:12px;height:12px"></i> 19:00 &ndash; 23:00</span>
-                <span class="event-meta-item"><i data-lucide="map-pin" style="width:12px;height:12px"></i> Room 204</span>
-                <span class="event-meta-item"><i data-lucide="users" style="width:12px;height:12px"></i> Teams of 2-4</span>
-              </div>
-            </div>
-            <span class="event-badge badge-open">Open</span>
-          </div>
-          <div class="event-row fade-in">
-            <div class="event-date"><span class="event-day">18</span><span class="event-month">Jul</span></div>
-            <div class="event-info">
-              <h3>PC Build Night &mdash; Budget Rig Challenge</h3>
-              <div class="event-meta">
-                <span class="event-meta-item"><i data-lucide="clock" style="width:12px;height:12px"></i> 18:00 &ndash; 22:00</span>
-                <span class="event-meta-item"><i data-lucide="map-pin" style="width:12px;height:12px"></i> Hardware Lab</span>
-                <span class="event-meta-item"><i data-lucide="users" style="width:12px;height:12px"></i> Max 12</span>
-              </div>
-            </div>
-            <span class="event-badge badge-soon">4 Spots Left</span>
-          </div>
-          <div class="event-row fade-in">
-            <div class="event-date"><span class="event-day">25</span><span class="event-month">Jul</span></div>
-            <div class="event-info">
-              <h3>Game Dev Jam &mdash; 48hr Sprint</h3>
-              <div class="event-meta">
-                <span class="event-meta-item"><i data-lucide="clock" style="width:12px;height:12px"></i> Fri 20:00 &ndash; Sun 20:00</span>
-                <span class="event-meta-item"><i data-lucide="map-pin" style="width:12px;height:12px"></i> Online + Club Room</span>
-                <span class="event-meta-item"><i data-lucide="users" style="width:12px;height:12px"></i> Solo or teams</span>
-              </div>
-            </div>
-            <span class="event-badge badge-open">Open</span>
-          </div>
-          <div class="event-row fade-in">
-            <div class="event-date"><span class="event-day">02</span><span class="event-month">Aug</span></div>
-            <div class="event-info">
-              <h3>Linux Install Fest &amp; Distro Hopping</h3>
-              <div class="event-meta">
-                <span class="event-meta-item"><i data-lucide="clock" style="width:12px;height:12px"></i> 15:00 &ndash; 19:00</span>
-                <span class="event-meta-item"><i data-lucide="map-pin" style="width:12px;height:12px"></i> Room 204</span>
-                <span class="event-meta-item"><i data-lucide="laptop" style="width:12px;height:12px"></i> Bring your laptop</span>
-              </div>
-            </div>
-            <span class="event-badge badge-open">Open</span>
-          </div>
-          <div class="event-row fade-in">
-            <div class="event-date"><span class="event-day">09</span><span class="event-month">Aug</span></div>
-            <div class="event-info">
-              <h3>Intro to Pentesting &mdash; Beginner Workshop</h3>
-              <div class="event-meta">
-                <span class="event-meta-item"><i data-lucide="clock" style="width:12px;height:12px"></i> 19:00 &ndash; 21:30</span>
-                <span class="event-meta-item"><i data-lucide="map-pin" style="width:12px;height:12px"></i> Room 204</span>
-                <span class="event-meta-item"><i data-lucide="star" style="width:12px;height:12px"></i> Zero experience needed</span>
-              </div>
-            </div>
-            <span class="event-badge badge-open">Open</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- HARDWARE -->
-    <section id="hardware" class="hardware-bg">
-      <div class="section-inner">
-        <div class="section-header fade-in">
-          <p class="section-tag">// Club Setup</p>
-          <h2 class="section-title">Hardware that gets used.</h2>
-          <p class="section-subtitle">This isn't a showroom. It's a working lab for practice, testing, and collaborative builds.</p>
-        </div>
-        <div class="hardware-grid">
-          <div class="hw-card fade-in">
-            <div class="hw-icon"><i data-lucide="cpu"></i></div>
-            <div class="hw-name">Workstations</div>
-            <div class="hw-spec">12&times; Ryzen 9 / RTX 4070</div>
-          </div>
-          <div class="hw-card fade-in">
-            <div class="hw-icon"><i data-lucide="server"></i></div>
-            <div class="hw-name">Club Server</div>
-            <div class="hw-spec">Docker &middot; Proxmox &middot; VPN</div>
-          </div>
-          <div class="hw-card fade-in">
-            <div class="hw-icon"><i data-lucide="wrench"></i></div>
-            <div class="hw-name">Bench Tools</div>
-            <div class="hw-spec">Soldering &middot; PSU testers &middot; multimeters</div>
-          </div>
-          <div class="hw-card fade-in">
-            <div class="hw-icon"><i data-lucide="cable"></i></div>
-            <div class="hw-name">Network Rack</div>
-            <div class="hw-spec">Managed switches &middot; APs &middot; firewall lab</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MEMBERS -->
-    <section id="members">
-      <div class="section-inner">
-        <div class="section-header fade-in">
-          <p class="section-tag">// Community</p>
-          <h2 class="section-title">Earn your spot on the board.</h2>
-          <p class="section-subtitle">Members level up by helping others, shipping projects, and showing up consistently.</p>
-        </div>
-        <div class="members-grid">
-          <div class="member-cta-card fade-in">
-            <h3>Why join?</h3>
-            <p>Access to the community, the lab, club hardware, collaborative projects, competition teams, and a group of people genuinely excited to help you improve.</p>
-            <ul class="perks-list" role="list">
-              <li class="perk-item"><span class="perk-check">&#10003;</span> Weekly meetups and open lab access</li>
-              <li class="perk-item"><span class="perk-check">&#10003;</span> Guided workshops from experienced members</li>
-              <li class="perk-item"><span class="perk-check">&#10003;</span> Project teams for hardware, software &amp; security</li>
-              <li class="perk-item"><span class="perk-check">&#10003;</span> Internal challenge ladder and leaderboard</li>
-              <li class="perk-item"><span class="perk-check">&#10003;</span> Mentorship and portfolio-worthy work</li>
-            </ul>
-            <a href="#join-now" class="btn btn-primary" style="width:fit-content">Apply for Membership</a>
-          </div>
-          <div class="leaderboard fade-in">
-            <div class="lb-header"><i data-lucide="trophy" style="width:14px;height:14px"></i> Current leaderboard</div>
-            <div class="lb-row"><div class="lb-rank top-1">01</div><div class="lb-user"><div class="lb-avatar">AK</div><div><div class="lb-name">Artem K.</div><div class="lb-role">CTF Captain</div></div></div><div class="lb-pts">2,410</div></div>
-            <div class="lb-row"><div class="lb-rank top-2">02</div><div class="lb-user"><div class="lb-avatar">MN</div><div><div class="lb-name">Mira N.</div><div class="lb-role">Hardware Lead</div></div></div><div class="lb-pts">2,130</div></div>
-            <div class="lb-row"><div class="lb-rank top-3">03</div><div class="lb-user"><div class="lb-avatar">DL</div><div><div class="lb-name">Dani L.</div><div class="lb-role">Infra Team</div></div></div><div class="lb-pts">1,940</div></div>
-            <div class="lb-row"><div class="lb-rank">04</div><div class="lb-user"><div class="lb-avatar">SP</div><div><div class="lb-name">Sasha P.</div><div class="lb-role">Game Jam Crew</div></div></div><div class="lb-pts">1,780</div></div>
-            <div class="lb-row"><div class="lb-rank">05</div><div class="lb-user"><div class="lb-avatar">IV</div><div><div class="lb-name">Ira V.</div><div class="lb-role">Beginner Track Mentor</div></div></div><div class="lb-pts">1,620</div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta-section" id="join-now">
-      <div class="cta-inner">
-        <div class="cta-glow fade-in">
-          <p class="section-tag" style="justify-content:center">// Join NEXUS</p>
-          <h2 class="cta-title">Ready to plug in?</h2>
-          <p class="cta-sub">No perfect resume needed. Just curiosity, consistency, and the willingness to learn with people who genuinely care.</p>
-          <div class="cta-actions">
-            <a href="mailto:nexus@club.local" class="btn btn-primary">Send Application</a>
-            <a href="#events" class="btn btn-ghost">Attend an Event First</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <a href="#" class="logo" aria-label="NEXUS home">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-            <rect width="28" height="28" rx="6" fill="currentColor" opacity="0.15"/>
-            <path d="M7 14L11 10L15 14L19 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M7 18L11 14L15 18L19 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
-            <circle cx="21" cy="10" r="2" fill="currentColor"/>
-          </svg>
-          <span class="logo-text"><span>NX</span>S</span>
-        </a>
-        <p>A modern cyber and PC club &mdash; est. 2019. Builders, hackers, gamers, and curious people welcome.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Club</h4>
-        <ul class="footer-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#activities">Activities</a></li>
-          <li><a href="#events">Events</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Resources</h4>
-        <ul class="footer-links">
-          <li><a href="#hardware">Hardware</a></li>
-          <li><a href="#members">Members</a></li>
-          <li><a href="#join-now">Join</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Stack</h4>
-        <ul class="footer-links">
-          <li><a href="https://fonts.google.com/specimen/Space+Grotesk" target="_blank" rel="noopener noreferrer">Space Grotesk</a></li>
-          <li><a href="https://lucide.dev" target="_blank" rel="noopener noreferrer">Lucide Icons</a></li>
-          <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline" target="_blank" rel="noopener noreferrer">CSS Scroll Animations</a></li>
-        </ul>
+  </section>
+  <div class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="r"><div class="stat-n" data-count="247">0</div><div class="stat-l">Active Members</div></div>
+        <div class="r"><div class="stat-n" data-count="34">0</div><div class="stat-l">Ongoing Projects</div></div>
+        <div class="r"><div class="stat-n" data-count="18">0</div><div class="stat-l">CTF Wins</div></div>
+        <div class="r"><div class="stat-n" data-count="2012">0</div><div class="stat-l">Founded</div></div>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; 2026 NEXUS Cyber Club</span>
-      <span>Built for makers, gamers, and hackers.</span>
+  </div>
+  <section id="activities" aria-labelledby="act-title">
+    <div class="container">
+      <header class="s-head"><div class="s-tag r">// what we do</div><h2 class="s-title r" id="act-title">Choose Your<br>Discipline.</h2><p class="s-desc r">Six tracks, infinite depth. Whether you're into breaking systems or building them — there's a lab for you.</p></header>
+      <div class="act-grid">
+        <article class="act-card r"><div class="act-ico" aria-hidden="true">🔒</div><h3>CTF &amp; Pen Testing</h3><p>Capture the Flag competitions, penetration testing labs, and red team exercises. We compete nationally.</p><span class="act-tag">// security</span></article>
+        <article class="act-card r"><div class="act-ico" aria-hidden="true">⚙️</div><h3>Hardware Lab</h3><p>Custom PC builds, Arduino/Raspberry Pi projects, PCB design, overclocking. Full workshop access.</p><span class="act-tag">// hardware</span></article>
+        <article class="act-card r"><div class="act-ico" aria-hidden="true">🎮</div><h3>Esports &amp; Gaming</h3><p>Team coaching, LAN tournaments, ranked grind sessions. We field teams in CS2, League, and Valorant.</p><span class="act-tag">// esports</span></article>
+        <article class="act-card r"><div class="act-ico" aria-hidden="true">🤖</div><h3>AI &amp; Dev Projects</h3><p>Hack together tools, bots, ML experiments, and side projects. Weekly code jams every Friday.</p><span class="act-tag">// dev</span></article>
+        <article class="act-card r"><div class="act-ico" aria-hidden="true">🌐</div><h3>Networking &amp; Infra</h3><p>Run your own servers, learn routing and DNS, build a homelab. We have enterprise gear to practice on.</p><span class="act-tag">// infra</span></article>
+        <article class="act-card r"><div class="act-ico" aria-hidden="true">📡</div><h3>Radio &amp; SDR</h3><p>Amateur radio, software-defined radio, signal decoding, satellite tracking. Ham license study group.</p><span class="act-tag">// rf</span></article>
+      </div>
     </div>
-  </footer>
-
-  <script>
-    lucide.createIcons();
-    const root = document.documentElement;
-    const themeToggle = document.querySelector('[data-theme-toggle]');
-    let currentTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    root.setAttribute('data-theme', currentTheme);
-    const updateThemeIcon = () => {
-      themeToggle.innerHTML = currentTheme === 'dark'
-        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
-        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-      themeToggle.setAttribute('aria-label', 'Switch to ' + (currentTheme === 'dark' ? 'light' : 'dark') + ' mode');
-    };
-    updateThemeIcon();
-    themeToggle.addEventListener('click', () => {
-      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', currentTheme);
-      updateThemeIcon();
-    });
-    const hamburgerBtn = document.getElementById('hamburger-btn');
-    const mobileNav = document.getElementById('mobile-nav');
-    hamburgerBtn.addEventListener('click', () => {
-      const isOpen = mobileNav.classList.toggle('open');
-      hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
-      mobileNav.setAttribute('aria-hidden', String(!isOpen));
-    });
-    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      mobileNav.classList.remove('open');
-      hamburgerBtn.setAttribute('aria-expanded', 'false');
-      mobileNav.setAttribute('aria-hidden', 'true');
-    }));
-    const animateValue = (el, target, duration = 1400) => {
-      const startTime = performance.now();
-      const step = now => {
-        const progress = Math.min((now - startTime) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.floor(target * eased).toLocaleString();
-        if (progress < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    };
-    const statObs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting && !e.target.dataset.done) {
-          animateValue(e.target, Number(e.target.dataset.target));
-          e.target.dataset.done = 'true';
-        }
-      });
-    }, { threshold: 0.5 });
-    document.querySelectorAll('.stat-value[data-target]').forEach(el => statObs.observe(el));
-  </script>
+  </section>
+  <section id="events" style="background:var(--surface)" aria-labelledby="evt-title">
+    <div class="container">
+      <header class="s-head"><div class="s-tag r">// upcoming</div><h2 class="s-title r" id="evt-title">Events &amp;<br>Competitions.</h2><p class="s-desc r">Mark your calendar. Don't miss out.</p></header>
+      <div class="evts" role="list">
+        <article class="evt r" role="listitem"><div class="evt-date" aria-label="June 22"><div class="evt-day">22</div><div class="evt-mon">Jun</div></div><div class="evt-info"><h3>Summer CTF Qualifier</h3><p>48-hour capture-the-flag · Teams of 4 · Online + On-site</p></div><span class="chip chip-g">Open</span></article>
+        <article class="evt r" role="listitem"><div class="evt-date" aria-label="July 5"><div class="evt-day">05</div><div class="evt-mon">Jul</div></div><div class="evt-info"><h3>LAN Party 2026</h3><p>All-night gaming tournament · Cash prize pool · Bring your rig</p></div><span class="chip chip-b">500+ seats</span></article>
+        <article class="evt r" role="listitem"><div class="evt-date" aria-label="July 19"><div class="evt-day">19</div><div class="evt-mon">Jul</div></div><div class="evt-info"><h3>Hardware Build Workshop</h3><p>Zero-to-build in 4 hours · Parts provided · Beginners welcome</p></div><span class="chip chip-g">Free</span></article>
+        <article class="evt r" role="listitem"><div class="evt-date" aria-label="August 2"><div class="evt-day">02</div><div class="evt-mon">Aug</div></div><div class="evt-info"><h3>AI Hackathon</h3><p>36-hour dev sprint · 3-person teams · Best project wins GPU</p></div><span class="chip chip-p">Reg. Soon</span></article>
+      </div>
+    </div>
+  </section>
+  <section id="lab" aria-labelledby="lab-title">
+    <div class="container">
+      <div class="lab-wrap">
+        <div>
+          <div class="s-tag r">// the lab</div>
+          <h2 class="s-title r" id="lab-title">State-of-the-Art<br>Hardware Lab.</h2>
+          <p class="s-desc r" style="margin-bottom:var(--space-8)">Fully stocked workshop with enterprise networking gear, a 3D printer, oscilloscopes, soldering stations, and a 20-station gaming arena. Open daily for members.</p>
+          <div class="specs r">
+            <div class="spec"><span class="spec-k">Workstations</span><span class="spec-v">20× RTX 4090 rigs</span></div>
+            <div class="spec"><span class="spec-k">Network</span><span class="spec-v">10Gb fibre + lab VLAN</span></div>
+            <div class="spec"><span class="spec-k">Server Rack</span><span class="spec-v">3× Dell R730 nodes</span></div>
+            <div class="spec"><span class="spec-k">3D Printers</span><span class="spec-v">Bambu X1C + Ender 5</span></div>
+            <div class="spec"><span class="spec-k">RF Equipment</span><span class="spec-v">HackRF + RTL-SDR array</span></div>
+          </div>
+        </div>
+        <div class="r">
+          <div class="monitor-card">
+            <div class="mon-hdr"><div class="mon-ttl"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>LAB MONITOR · LIVE</div><span class="live-dot" aria-hidden="true"></span></div>
+            <div class="mon-body">
+              <div class="gauges">
+                <div><div class="gauge-lbl"><span>CPU LOAD</span><span id="g1v">78%</span></div><div class="gauge-track"><div class="gauge-fill" id="g1" style="width:78%"></div></div></div>
+                <div><div class="gauge-lbl"><span>RAM USAGE</span><span id="g2v">62%</span></div><div class="gauge-track"><div class="gauge-fill" id="g2" style="width:62%"></div></div></div>
+                <div><div class="gauge-lbl"><span>GPU TEMP</span><span id="g3v">71°C</span></div><div class="gauge-track"><div class="gauge-fill" id="g3" style="width:71%"></div></div></div>
+                <div><div class="gauge-lbl"><span>NETWORK IN</span><span id="g4v">340 Mb/s</span></div><div class="gauge-track"><div class="gauge-fill" id="g4" style="width:34%"></div></div></div>
+                <div><div class="gauge-lbl"><span>MEMBERS ONLINE</span><span id="g5v">14 / 20</span></div><div class="gauge-track"><div class="gauge-fill" id="g5" style="width:70%"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="leaderboard" style="background:var(--surface)" aria-labelledby="lb-title">
+    <div class="container">
+      <header class="s-head"><div class="s-tag r">// hall of fame</div><h2 class="s-title r" id="lb-title">Member<br>Leaderboard.</h2><p class="s-desc r">Top hackers, builders, and gamers this season.</p></header>
+      <div class="lb r" role="table" aria-label="Member leaderboard">
+        <div class="lb-hdr" role="row"><span role="columnheader">#</span><span role="columnheader">Member</span><span role="columnheader">Score</span><span class="lb-pts-h" role="columnheader">This Week</span></div>
+        <div class="lb-row" role="row"><span class="lb-rank r1" role="cell">🥇</span><div class="lb-mem" role="cell"><div class="ava" style="background:#7c3aed;color:#fff" aria-hidden="true">ZX</div><div><div class="lb-name">ZeroX</div><div class="lb-handle">@zerox</div></div></div><span class="lb-score" role="cell">9,840 pts</span><span class="lb-pts" role="cell">+320 this wk</span></div>
+        <div class="lb-row" role="row"><span class="lb-rank r2" role="cell">🥈</span><div class="lb-mem" role="cell"><div class="ava" style="background:#06b6d4;color:#fff" aria-hidden="true">NT</div><div><div class="lb-name">n0t4_script</div><div class="lb-handle">@n0t4</div></div></div><span class="lb-score" role="cell">8,512 pts</span><span class="lb-pts" role="cell">+210 this wk</span></div>
+        <div class="lb-row" role="row"><span class="lb-rank r3" role="cell">🥉</span><div class="lb-mem" role="cell"><div class="ava" style="background:var(--primary);color:#090b0e" aria-hidden="true">GR</div><div><div class="lb-name">gr00t</div><div class="lb-handle">@gr00t</div></div></div><span class="lb-score" role="cell">7,990 pts</span><span class="lb-pts" role="cell">+450 this wk</span></div>
+        <div class="lb-row" role="row"><span class="lb-rank" role="cell">4</span><div class="lb-mem" role="cell"><div class="ava" style="background:#f59e0b;color:#fff" aria-hidden="true">PX</div><div><div class="lb-name">Pixelator</div><div class="lb-handle">@pxltr</div></div></div><span class="lb-score" role="cell">6,744 pts</span><span class="lb-pts" role="cell">+180 this wk</span></div>
+        <div class="lb-row" role="row"><span class="lb-rank" role="cell">5</span><div class="lb-mem" role="cell"><div class="ava" style="background:#ef4444;color:#fff" aria-hidden="true">RD</div><div><div class="lb-name">r3dshift</div><div class="lb-handle">@r3dshift</div></div></div><span class="lb-score" role="cell">5,890 pts</span><span class="lb-pts" role="cell">+95 this wk</span></div>
+      </div>
+    </div>
+  </section>
+  <section id="join" aria-labelledby="join-title">
+    <div class="container">
+      <div class="join-wrap">
+        <div class="s-tag r">// apply now</div>
+        <h2 class="s-title r" id="join-title">Ready to<br><span style="color:var(--primary)">Join?</span></h2>
+        <p class="s-desc r">Drop your email and we'll send you the invite link, schedule, and access to our Discord server.</p>
+        <form class="join-form r" onsubmit="handleJoin(event)" aria-label="Join form">
+          <label for="email" class="sr-only">Your email address</label>
+          <input type="email" id="email" class="join-input" placeholder="your@email.com" required autocomplete="email" />
+          <button type="submit" class="btn-primary">Get Invite <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </form>
+        <p class="join-note r" id="join-note">No spam. Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <div class="foot-inner">
+      <a href="#" class="nav-logo" style="font-size:var(--text-sm)" aria-label="NEXUS">
+        <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" stroke="currentColor" stroke-width="1.5" opacity="0.15"/><path d="M7 16 L13 7 L19 16 L13 25 Z" fill="var(--primary)"/><path d="M13 16 L19 7 L25 16 L19 25 Z" fill="var(--primary)" opacity="0.4"/><rect x="13" y="14" width="6" height="4" fill="var(--bg)"/></svg>
+        NEX<span class="logo-dot">US</span>
+      </a>
+      <p class="foot-copy">© 2026 NEXUS Cyber Club · Built by members, for members</p>
+      <nav class="foot-links" aria-label="Footer"><a href="#activities">Activities</a><a href="#events">Events</a><a href="#lab">Lab</a><a href="#join">Join</a></nav>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  const t=document.querySelector('[data-theme-toggle]'),r=document.documentElement;
+  let d=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+  r.setAttribute('data-theme',d);
+  function icon(){if(!t)return;t.innerHTML=d==='dark'
+    ?'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+    :'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    t.setAttribute('aria-label','Switch to '+(d==='dark'?'light':'dark')+' mode')}
+  icon();
+  t&&t.addEventListener('click',()=>{d=d==='dark'?'light':'dark';r.setAttribute('data-theme',d);icon()});
+})();
+const ham=document.getElementById('ham'),mob=document.getElementById('mob');
+ham.addEventListener('click',()=>{const o=mob.classList.toggle('open');ham.setAttribute('aria-expanded',o)});
+function closeMob(){mob.classList.remove('open');ham.setAttribute('aria-expanded',false)}
+const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){e.target.style.transitionDelay=(i*.05)+'s';e.target.classList.add('v');obs.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.r').forEach(el=>obs.observe(el));
+function animCount(el,n){const dur=1800,s=performance.now();(function step(now){const p=Math.min((now-s)/dur,1),e=1-Math.pow(1-p,4);el.textContent=Math.round(e*n).toLocaleString();if(p<1)requestAnimationFrame(step)})(s)}
+const co=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){animCount(e.target,+e.target.dataset.count);co.unobserve(e.target)}})},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+function rnd(a,b){return a+Math.random()*(b-a)}
+function tick(){const cfg=[{f:'g1',v:'g1v',a:50,b:95,s:'%',mx:100},{f:'g2',v:'g2v',a:40,b:82,s:'%',mx:100},{f:'g3',v:'g3v',a:58,b:87,s:'\u00b0C',mx:100},{f:'g4',v:'g4v',a:80,b:950,s:' Mb/s',mx:1000},{f:'g5',v:'g5v',a:6,b:20,s:' / 20',mx:20}];cfg.forEach(c=>{const val=rnd(c.a,c.b),pct=(val/c.mx)*100;const fe=document.getElementById(c.f),ve=document.getElementById(c.v);if(fe)fe.style.width=Math.min(pct,100)+'%';if(ve)ve.textContent=Math.round(val)+c.s})}
+setInterval(tick,2500);
+function handleJoin(e){e.preventDefault();const btn=e.target.querySelector('button'),note=document.getElementById('join-note');btn.innerHTML='\u2713 You\'re on the list!';btn.disabled=true;btn.style.background='var(--primary-h)';note.textContent='Check your inbox. See you at the next session!';note.style.color='var(--primary)'}
+</script>
 </body>
 </html>
